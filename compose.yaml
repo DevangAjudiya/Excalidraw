@@ -1,0 +1,27 @@
+services:
+  http-backend:
+    build:
+      context: . 
+      dockerfile: apps/http-backend/Dockerfile
+    container_name: http-backend
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+  
+  ws-backend:
+    build:
+      context: . 
+      dockerfile: apps/ws-backend/Dockerfile
+    container_name: ws-backend
+    ports:
+      - "8082:8082"
+    restart: unless-stopped
+  
+  excelidraw-frontend:
+    build:
+      context: . 
+      dockerfile: apps/excelidraw-frontend/Dockerfile
+    container_name: excelidraw-frontend
+    ports:
+      - "3000:3000"
+    restart: unless-stopped

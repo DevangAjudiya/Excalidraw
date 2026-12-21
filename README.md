@@ -1,159 +1,77 @@
-# Turborepo starter
+# Real-Time Chat Application
 
-This Turborepo starter is maintained by the Turborepo core team.
+A high-performance, real-time chat application built using a modern full-stack Turborepo architecture. Users can create chat rooms, join via unique slugs, and instantly communicate with others in real-time.
 
-## Using this example
+## 🚀 Tech Stack
 
-Run the following command:
+This project is built with a highly scalable monorepo setup using **pnpm** workspaces and **Turborepo**.
 
-```sh
-npx create-turbo@latest
+### Frontend
+- **Next.js (App Router)** - React framework for the web dashboard, chat interface, and UI.
+- **Tailwind CSS** - Utility-first CSS framework for beautiful and responsive styling.
+- **React** - UI Library.
+
+### Backend
+- **Node.js & Express** - HTTP REST API (`http-backend`) for user authentication and room management.
+- **WebSockets (ws)** - Real-time signaling server (`ws-backend`) for live messaging and presence.
+- **Prisma ORM** - Database interaction layer with strong type safety.
+- **PostgreSQL** - Relational database for persistently storing users, rooms, and chat history.
+- **JWT (JSON Web Tokens)** - Secure user authentication.
+
+---
+
+## 🏗️ Architecture
+
+This repository uses a monorepo structure with separated concerns:
+
+### Apps
+- **`apps/web`**: The main Next.js application containing the chat dashboard, authentication flows, and live chat rooms.
+- **`apps/http-backend`**: REST API handling user signup, login, and room creation.
+- **`apps/ws-backend`**: WebSocket server responsible for broadcasting live chat messages to connected clients in real-time.
+
+### Packages (Shared)
+- **`packages/db`**: Prisma schema, migrations, and generated database client (`@repo/db`).
+- **`packages/ui`**: Shared React components (Buttons, Inputs, Modals) used across the frontend.
+- **`packages/common`**: Shared utility functions, constants, and Zod validation schemas.
+- **`packages/backend-common`**: Shared logic for backend services (Express middleware & WebSockets).
+- **`packages/*-config`**: Shared configurations for ESLint, Tailwind, and TypeScript across the monorepo.
+
+---
+
+## 🗄️ Database Schema
+
+The core models driving the app include:
+- **User**: Stores authentication details (email, encrypted password) and profile info.
+- **Room**: Represents a chat room, linked to an admin, identified by a unique `slug`.
+- **Chat**: Represents messages sent within a room, linking Users to Rooms with timestamps.
+
+---
+
+## 🛠️ Getting Started
+
+### Prerequisites
+- Node.js (v18+)
+- pnpm
+- PostgreSQL (running locally or via a cloud provider)
+
+### Installation
+1. Install dependencies from the root directory:
+   ```bash
+   pnpm install
+   ```
+
+2. Set up environment variables:
+   - Create `.env` files in `packages/db`, `apps/http-backend`, and `apps/ws-backend` (e.g., `DATABASE_URL`, `JWT_SECRET`).
+
+3. Initialize the database:
+   ```bash
+   pnpm --filter @repo/db run db:push
+   pnpm --filter @repo/db run generate
+   ```
+
+### Running the App
+Start all apps simultaneously using Turborepo:
+```bash
+pnpm dev
 ```
-
-## What's inside?
-
-This Turborepo includes the following packages/apps:
-
-### Apps and Packages
-
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
-
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
-
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo build
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo build
-pnpm dlx turbo build
-pnpm exec turbo build
-```
-
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo build --filter=docs
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-```
-
-### Develop
-
-To develop all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo dev
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo dev
-pnpm exec turbo dev
-pnpm exec turbo dev
-```
-
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo dev --filter=web
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-```
-
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo login
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo login
-pnpm exec turbo login
-pnpm exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo link
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo link
-pnpm exec turbo link
-pnpm exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+*(This command will boot up the Next.js frontend, the Express API, and the WebSocket server concurrently).*

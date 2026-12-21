@@ -5,7 +5,12 @@ import { prisma } from "@repo/db/client";
 import { JWT_SECRET } from "@repo/backend-common/config";
 import { authMiddleware } from "./middleware";
 import { CreateUserSchema, SignInUserSchema, CreateRoomSchema } from "@repo/common/types";
+
+
 const app = express();
+
+
+
 app.use(express.json());
 app.use(cors());
 

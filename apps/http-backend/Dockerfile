@@ -1,0 +1,22 @@
+FROM node:24-alpine
+
+RUN corepack enable
+
+WORKDIR /app
+
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
+
+COPY apps/http-backend/package.json apps/http-backend/package.json
+COPY packages/common/package.json packages/common/package.json
+COPY packages/backend-common/package.json packages/backend-common/package.json
+COPY packages/db/package.json packages/db/package.json
+
+RUN pnpm install --frozen-lockfile
+
+COPY . .
+
+RUN pnpm exec turbo run build --filter=http-backend...
+
+EXPOSE 8080
+
+CMD ["pnpm", "--filter", "http-backend", "start"]

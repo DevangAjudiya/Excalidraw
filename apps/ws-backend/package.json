@@ -9,13 +9,15 @@
     "dev": "npm run build && npm run start"
   },
   "dependencies": {
-    "@repo/db": "workspace:*",
-    "@repo/common": "workspace:*",
     "@repo/backend-common": "workspace:*",
+    "@repo/common": "workspace:*",
+    "@repo/db": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "@types/jsonwebtoken": "^9.0.10",
+    "@types/redis": "^4.0.11",
     "@types/ws": "^8.18.1",
     "jsonwebtoken": "^9.0.3",
+    "redis": "^6.4.0",
     "ws": "^8.21.0"
   },
   "keywords": [],

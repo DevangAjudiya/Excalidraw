@@ -8,11 +8,21 @@ services:
       - "8080:8080"
     restart: unless-stopped
   
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+
   ws-backend:
     build:
       context: . 
       dockerfile: apps/ws-backend/Dockerfile
     container_name: ws-backend
+    environment:
+      REDIS_URL: redis://redis:6379
     ports:
       - "8082:8082"
     restart: unless-stopped

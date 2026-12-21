@@ -1,77 +1,79 @@
-# Real-Time Chat Application
+# Excalidraw Collaborative Whiteboard
 
-A high-performance, real-time chat application built using a modern full-stack Turborepo architecture. Users can create chat rooms, join via unique slugs, and instantly communicate with others in real-time.
+A real-time collaborative drawing and whiteboard application built with a **pnpm** + **Turborepo** monorepo architecture. Users can sign up, create or join drawing rooms by slug, and sketch together on a shared canvas in real time.
 
 ## 🚀 Tech Stack
 
-This project is built with a highly scalable monorepo setup using **pnpm** workspaces and **Turborepo**.
-
-### Frontend
-- **Next.js (App Router)** - React framework for the web dashboard, chat interface, and UI.
-- **Tailwind CSS** - Utility-first CSS framework for beautiful and responsive styling.
-- **React** - UI Library.
+### Frontend (`apps/excalidraw-feontend`)
+- **Next.js 15 (App Router)** — Landing page, authentication (`/signin`, `/signup`), dashboard (`/dashboard`), and collaborative canvas (`/canvas`).
+- **React 19** — UI and HTML5 Canvas rendering.
+- **Tailwind CSS** & **Lucide React** — Styling and icons.
+- **Axios** — HTTP client for communicating with the REST API.
 
 ### Backend
-- **Node.js & Express** - HTTP REST API (`http-backend`) for user authentication and room management.
-- **WebSockets (ws)** - Real-time signaling server (`ws-backend`) for live messaging and presence.
-- **Prisma ORM** - Database interaction layer with strong type safety.
-- **PostgreSQL** - Relational database for persistently storing users, rooms, and chat history.
-- **JWT (JSON Web Tokens)** - Secure user authentication.
+- **Node.js & Express (`apps/http-backend`)** — REST API for user authentication, room creation/lookup, and persisted canvas shapes/messages.
+- **WebSockets (`apps/ws-backend`, `ws`)** — Real-time signaling server for broadcasting drawing updates to connected clients in a room.
+- **Prisma ORM & PostgreSQL (`packages/db`)** — Relational database layer (`@repo/db`) for users, rooms, and persisted room data.
+- **JWT (`jsonwebtoken`)** — Token-based authentication across HTTP and WebSocket connections.
 
 ---
 
-## 🏗️ Architecture
-
-This repository uses a monorepo structure with separated concerns:
+## 🏗️ Monorepo Architecture
 
 ### Apps
-- **`apps/web`**: The main Next.js application containing the chat dashboard, authentication flows, and live chat rooms.
-- **`apps/http-backend`**: REST API handling user signup, login, and room creation.
-- **`apps/ws-backend`**: WebSocket server responsible for broadcasting live chat messages to connected clients in real-time.
+- **`apps/excalidraw-feontend`**: Next.js application (`excelidraw-frontend`) hosting the UI, authentication flows, dashboard, and interactive drawing canvas.
+- **`apps/http-backend`**: Express REST API for signup, signin, room creation, and loading existing room state.
+- **`apps/ws-backend`**: WebSocket server that authenticates connections and broadcasts real-time canvas events to room participants.
 
-### Packages (Shared)
+### Shared Packages
 - **`packages/db`**: Prisma schema, migrations, and generated database client (`@repo/db`).
-- **`packages/ui`**: Shared React components (Buttons, Inputs, Modals) used across the frontend.
-- **`packages/common`**: Shared utility functions, constants, and Zod validation schemas.
-- **`packages/backend-common`**: Shared logic for backend services (Express middleware & WebSockets).
-- **`packages/*-config`**: Shared configurations for ESLint, Tailwind, and TypeScript across the monorepo.
+- **`packages/ui`**: Shared React UI components used by the frontend.
+- **`packages/common`**: Shared utilities and Zod validation schemas.
+- **`packages/backend-common`**: Shared configuration and helpers for backend services.
+- **`packages/eslint-config`**, **`packages/tailwind-config`**, **`packages/typescript-config`**: Shared tooling configurations across the workspace.
 
 ---
 
 ## 🗄️ Database Schema
 
-The core models driving the app include:
-- **User**: Stores authentication details (email, encrypted password) and profile info.
-- **Room**: Represents a chat room, linked to an admin, identified by a unique `slug`.
-- **Chat**: Represents messages sent within a room, linking Users to Rooms with timestamps.
+Defined in `packages/db/prisma/schema.prisma`:
+- **`User`**: Stores `id`, `email`, `password`, `name`, optional `photo`, and relations to rooms and chats.
+- **`room`**: Represents a drawing room with a unique `slug`, `adminId`, and timestamps.
+- **`chat`**: Stores serialized room messages/shape payloads linked to a `User` and a `room`.
 
 ---
 
 ## 🛠️ Getting Started
 
 ### Prerequisites
-- Node.js (v18+)
-- pnpm
-- PostgreSQL (running locally or via a cloud provider)
+- **Node.js** `>= 18`
+- **pnpm** (`pnpm@9.0.0`)
+- **PostgreSQL** (local instance or cloud database)
 
 ### Installation
-1. Install dependencies from the root directory:
+1. Install dependencies from the monorepo root:
    ```bash
    pnpm install
    ```
 
-2. Set up environment variables:
-   - Create `.env` files in `packages/db`, `apps/http-backend`, and `apps/ws-backend` (e.g., `DATABASE_URL`, `JWT_SECRET`).
+2. Configure environment variables:
+   - Set `DATABASE_URL` in `packages/db/.env`.
+   - Set `JWT_SECRET` (and any port/API URL variables) in `apps/http-backend`, `apps/ws-backend`, and `apps/excalidraw-feontend/.env.local` (see `.env.example` in `apps/excalidraw-feontend`).
 
-3. Initialize the database:
+3. Push the Prisma schema and generate the client:
    ```bash
    pnpm --filter @repo/db run db:push
    pnpm --filter @repo/db run generate
    ```
 
 ### Running the App
-Start all apps simultaneously using Turborepo:
+Start all apps and packages in development mode using Turborepo:
 ```bash
 pnpm dev
 ```
-*(This command will boot up the Next.js frontend, the Express API, and the WebSocket server concurrently).*
+
+Other useful root scripts:
+- `pnpm build` — Build all apps and packages via Turborepo.
+- `pnpm lint` — Run linting across the monorepo.
+- `pnpm check-types` — Run TypeScript type checking across workspaces.
+- `pnpm format` — Format `.ts`, `.tsx`, and `.md` files with Prettier.

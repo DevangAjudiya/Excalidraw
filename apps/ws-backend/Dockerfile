@@ -19,5 +19,5 @@ COPY . .
 RUN pnpm exec turbo run build --filter=ws-backend...
 
 EXPOSE 8082
-
+EXPOSE 6379
 CMD ["pnpm", "--filter", "ws-backend", "start"]

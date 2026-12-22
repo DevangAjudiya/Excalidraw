@@ -3,6 +3,7 @@ import { createClient,type RedisClientType } from "redis";
 
 const redisUrl = process.env.REDIS_URL;
 
+console.log(redisUrl);
 export const redisPublisher = createClient({
   url: redisUrl,
 });

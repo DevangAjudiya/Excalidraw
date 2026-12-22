@@ -13,7 +13,7 @@ app.use(express.json());
 app.use(cors({
     origin: [
       "http://localhost:3000",
-      "https://excalidraw-frontend-zy3v.onrender.com/",
+      "https://excalidraw-frontend-zy3v.onrender.com",
     ],
     credentials: true,
 }));

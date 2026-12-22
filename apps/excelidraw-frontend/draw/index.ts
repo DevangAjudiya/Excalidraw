@@ -129,7 +129,7 @@ function clearCanvas(existingShapes: Shape[], canvas: HTMLCanvasElement, ctx: Ca
         } else if (shape.type === "circle") {
             ctx.beginPath();
             ctx.arc(shape.centerX, shape.centerY, shape.radius, 0, Math.PI * 2);
-            ctx.stroke();
+            ctx.stroke(); 
             ctx.closePath();                
         }
     })

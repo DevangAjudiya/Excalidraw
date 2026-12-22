@@ -49,6 +49,7 @@ async function startServer() {
     wss = new websocket.Server({ port: PORT });
 
     wss.on("connection", (ws, request) => {
+        console.log(`Client connected to WS server on port ${PORT}`);
         const url = request.url;
         if (!url) {
             return;

@@ -1,5 +1,5 @@
 "use client";
-
+import { HTTP_BACKEND, WS_URL } from "@/config";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { getAuthToken } from "@/lib/auth";
@@ -21,7 +21,8 @@ export default function HomePage() {
   useEffect(() => {
     setIsSignedIn(Boolean(getAuthToken()));
   }, []);
-
+console.log("HTTP BACKEND:", HTTP_BACKEND);
+console.log("WEBSOCKET:", WS_URL);
   return (
     <div className="min-h-screen bg-background text-foreground bg-dot-grid">
       {/* Top Nav */}

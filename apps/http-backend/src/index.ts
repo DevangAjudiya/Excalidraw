@@ -9,8 +9,6 @@ import { CreateUserSchema, SignInUserSchema, CreateRoomSchema } from "@repo/comm
 
 const app = express();
 
-
-
 app.use(express.json());
 app.use(cors({
     origin: [
